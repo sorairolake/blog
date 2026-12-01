@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 Shun Sakai
+#
+# SPDX-License-Identifier: CC0-1.0
+
+name: Automatically commit and push
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  git-auto-commit:
+    name: Automatically commit and push
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7.0.1
+      - name: Setup Go environment
+        uses: actions/setup-go@v7.1.0
+        with:
+          go-version: "stable"
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3.3.0
+        with:
+          hugo-version: "0.169.0"
+      - name: Run `hugo mod tidy`
+        run: hugo mod tidy
+      - name: Automatically commit and push
+        uses: stefanzweifel/git-auto-commit-action@v7.2.1
