@@ -12,6 +12,15 @@
     ":configMigration",
   ],
   minimumReleaseAge: "7 days",
+  gomod: {
+    packageRules: [
+      {
+        matchDepTypes: ["indirect"],
+        enabled: true,
+      },
+    ],
+    postUpdateOptions: ["gomodTidy"],
+  },
   npm: {
     extends: [":maintainLockFilesWeekly"],
   },
