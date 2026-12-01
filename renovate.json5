@@ -19,7 +19,6 @@
         enabled: true,
       },
     ],
-    postUpdateOptions: ["gomodTidy"],
   },
   npm: {
     extends: [":maintainLockFilesWeekly"],
