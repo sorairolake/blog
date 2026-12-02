@@ -25,12 +25,6 @@
   },
   pep621: {
     extends: [":maintainLockFilesWeekly"],
-    packageRules: [
-      {
-        matchDepTypes: ["requires-python"],
-        enabled: false,
-      },
-    ],
     rangeStrategy: "bump",
   },
 }
