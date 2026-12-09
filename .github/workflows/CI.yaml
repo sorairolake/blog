@@ -27,7 +27,7 @@ jobs:
         uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3.3.0
         with:
           hugo-version: "0.169.0"
-          extended: true
+          dart-sass-version: "1.109.0"
       - name: Build a website
         run: hugo
 
